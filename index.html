@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="nl" data-region="BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Maximumfactuur (MAF) / Maximum à facturer 2026 België (RIZIV/INAMI): 6 geïndexeerde inkomensschijven (€ 270,60–€ 2.194,20), Sociale MAF (€ 548,55), Kind &lt;19 (€ 792,35) en vermindering chronisch zieken (−€ 121,90) — 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maximumfactuur (MAF) / Maximum à facturer 2026 (BE)">
+  <meta property="og:description" content="Exacte BigInt-rekenmodule voor de Belgische Maximumfactuur 2026 (RIZIV/INAMI): Inkomens-MAF, Sociale MAF, Kind &lt;19 en chronisch zieken — volledig offline.">
+  <title>Maximumfactuur (MAF) 2026 · België</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="BE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Maximumfactuur (MAF)</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">BE · 2026 RIZIV/INAMI</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Taal wisselen naar Frans" data-aria-label="ariaSwitchLang" data-text="langToggleLabel">FR</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Ongedaan maken" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Opnieuw uitvoeren" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="App-link delen" data-aria-label="ariaShareApp">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hulp en instellingen" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Opgelet: de wettelijke periode 2026 (01/01–31/12/2026) eindigt of is verstreken. Controleer de geïndexeerde MAF-bedragen 2027 bij het RIZIV.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Opgeslagen gegevens waren onleesbaar of uit een nieuwere versie. Standaardwaarden zijn actief.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Opslag resetten</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Onverwachte fout. Zet de invoer terug of herlaad de pagina.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Herstellen</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Secties" data-aria-label="ariaSections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultaat</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Invoer</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Gezinsplafond Maximumfactuur 2026 (MAF)</span>
+          <span id="statusPill" class="status-pill" data-status="info">Plafond nog niet bereikt</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">€ 1.219,00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Inkomens-MAF · Schijf 4</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCapLabel">Gezinsplafond</span>
+            <div class="bar-track"><span id="barCapFill" class="bar-fill is-winner"></span></div>
+            <strong id="barCapVal" class="bar-val num accent-text" dir="ltr">€ 1.219,00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCopayLabel">MAF-remgeld</span>
+            <div class="bar-track"><span id="barCopayFill" class="bar-fill is-info"></span></div>
+            <strong id="barCopayVal" class="bar-val num" dir="ltr">€ 950,00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRefundLabel">MAF-terugbetaling</span>
+            <div class="bar-track"><span id="barRefundFill" class="bar-fill is-net"></span></div>
+            <strong id="barRefundVal" class="bar-val num" dir="ltr">€ 0,00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barRemainLabel">Rest tot plafond</span>
+            <div class="bar-track"><span id="barRemainFill" class="bar-fill is-warn"></span></div>
+            <strong id="barRemainVal" class="bar-val num" dir="ltr">€ 269,00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCapLabel">Actief regime &amp; plafond</span>
+            <strong id="capOut" class="num accent-text" dir="ltr">€ 1.219,00</strong>
+            <small id="capSub" class="cell-sub num" dir="ltr">Schijf 4</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCopayLabel">Totaal MAF-remgeld</span>
+            <strong id="copayOut" class="num accent-text" dir="ltr">€ 950,00</strong>
+            <small id="copaySub" class="cell-sub num" dir="ltr">Netto MAF: € 950,00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRefundLabel">Geschatte terugbetaling</span>
+            <strong id="refundOut" class="num" dir="ltr">€ 0,00</strong>
+            <small id="refundSub" class="cell-sub num" dir="ltr">Automatisch via ziekenfonds</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRemainLabel">Rest tot gezinsplafond</span>
+            <strong id="remainOut" class="num" dir="ltr">€ 269,00</strong>
+            <small id="remainSub" class="cell-sub num" dir="ltr">Teller: € 950,00</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Wettelijke berekening (ZIV-wet art. 37sexies–37vicies)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Actieve regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowTierLabel">Inkomensschijf (inkomen 2024)</td>
+                <td id="rowTierOut" class="num" dir="ltr">Schijf 4 (€ 38.000,00)</td>
+              </tr>
+              <tr>
+                <td data-text="rowBaseCapLabel">Basisplafond (Inkomens / Sociaal)</td>
+                <td id="rowBaseCapOut" class="num" dir="ltr">€ 1.219,00</td>
+              </tr>
+              <tr>
+                <td data-text="rowChronicLabel">Vermindering chronisch zieken</td>
+                <td id="rowChronicOut" class="num" dir="ltr">€ 0,00</td>
+              </tr>
+              <tr>
+                <td data-text="rowChildLabel">Kind &lt;19 individueel plafond</td>
+                <td id="rowChildOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowSuppLabel">Uitgesloten supplementen (niet in MAF)</td>
+                <td id="rowSuppOut" class="num" dir="ltr">€ 0,00</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Samenvatting kopiëren</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exporteren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 afdrukken</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Delen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Scenario meesturen</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Gezinsinkomen 2024, statuut &amp; remgelden 2026</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Herstellen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Voorbeelden" data-aria-label="ariaPresets">
+          <button id="presetTier4Btn" type="button" class="chip-btn is-active" data-text="presetTier4">Gezin · Schijf 4</button>
+          <button id="presetTier1Btn" type="button" class="chip-btn" data-text="presetTier1">Laagste schijf 1</button>
+          <button id="presetSocialBtn" type="button" class="chip-btn" data-text="presetSocial">Sociale MAF + chronisch</button>
+          <button id="presetChildBtn" type="button" class="chip-btn" data-text="presetChild">Kind &lt;19 · Schijf 6</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="incomeLabel">Netto belastbaar gezinsinkomen 2024 (€)</span>
+            <input id="income2024In" type="text" inputmode="decimal" autocomplete="off" value="38000.00">
+          </label>
+          <label class="field span-2">
+            <span data-text="socialScopeLabel">Sociale MAF (bevestigde groep, art. 37octies–37novies)</span>
+            <select id="socialMafScopeIn">
+              <option value="none" data-text="socialNone">Geen (enkel Inkomens-MAF)</option>
+              <option value="all_members" data-text="socialAll">Alle gezinsleden bevestigd Sociale MAF (€ 548,55)</option>
+              <option value="mixed_excluded" data-text="socialMixed">Gemengd gezin (deels BIM/VT — buiten bereik)</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span data-text="chronicStatusLabel">Statuut chronische aandoening in 2026?</span>
+            <select id="hasChronicStatusIn">
+              <option value="0" data-text="noOption">Nee</option>
+              <option value="1" data-text="yesChronicOption">Ja (−€ 121,90 op plafond)</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="sub-panel">
+          <summary data-text="chronicSectionTitle">MAF chronisch zieken: remgelden 2024 &amp; 2025 (zelfde persoon)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="prior2024Label">Persoonlijk remgeld 2024 (€ · drempel € 516,92)</span>
+              <input id="prior2024CopayIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="prior2025Label">Persoonlijk remgeld 2025 (€ · drempel € 527,27)</span>
+              <input id="prior2025CopayIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details id="childSection" class="sub-panel" open>
+          <summary data-text="childSectionTitle">Kind jonger dan 19 jaar (leeftijd op 01/01/2026)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="hasChildLabel">Focuskind &lt;19 jaar in gezin?</span>
+              <select id="hasChildUnder19In">
+                <option value="0" data-text="noOption">Nee</option>
+                <option value="1" data-text="yesChildOption">Ja (eigen plafond € 792,35)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="childChronicLabel">Kind &lt;19 zelf chronisch ziek?</span>
+              <select id="childChronicEligibleIn">
+                <option value="0" data-text="noOption">Nee</option>
+                <option value="1" data-text="yesChildChronicOption">Ja (kindplafond € 670,45)</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-text="childCopaysLabel">MAF-remgelden van kind &lt;19 in 2026 (€)</span>
+              <input id="childUnder19CopaysIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-panel" open>
+          <summary data-text="copaysSectionTitle">Overige MAF-remgelden &amp; uitgesloten supplementen (2026)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="otherCopaysLabel">MAF-remgelden overige gezinsleden (€)</span>
+              <input id="otherHouseholdCopaysIn" type="text" inputmode="decimal" autocomplete="off" value="950.00">
+            </label>
+            <label class="field">
+              <span data-text="supplementsLabel">Ereloon-/kamersupplementen &amp; cat. D (€ · uitgesloten)</span>
+              <input id="nonQualifyingSupplementsIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Richtberekening voor kalenderjaar 2026 (RIZIV/INAMI). Gezin en leeftijd &lt;19 op 01/01/2026; Inkomens-MAF gebruikt het netto belastbaar gezinsinkomen van 2024. Vanaf 01/01/2026 tellen alle psychiatrische ligdagen mee (365-dagengrens opgeheven). Uitgesloten: gemengde BIM/niet-BIM-gezinnen, meerdere kinderen &lt;19 boven hun eigen plafond (€ 792,35 / € 670,45), bijzondere gezinssamenstellingen (art. 37decies) en historisch kindplafond verhoogde kinderbijslag.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Ongedaan maken</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hulp, officiële bronnen (BE 2026) &amp; privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Sluiten" data-aria-label="ariaCloseHelp">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Officiële rechtsgrondslag 2026</h3>
+        <p data-text="sourcesBody">Gecoördineerde ZIV-wet van 14 juli 1994 (art. 37sexies–37vicies), Wet van 5 juni 2002, KB van 15 december 2013 (statuut chronische aandoening), RIZIV/INAMI omzendbrief V.I. 2025/380 – 3998/73 (Informatieblad 2026/1 p. 81: € 270,60 / € 548,55 / € 792,35 / € 1.219,00 / € 1.706,60 / € 2.194,20; chronische vermindering € 121,90; remgelddrempels € 516,92 [2024] &amp; € 527,27 [2025]), omzendbrief 2024/160 (Sociale MAF-groep) en Programmawet 19/12/2025 art. 24 (psychiatrische opnames).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Rekenregels &amp; afbakening</h3>
+        <p data-text="assumptionsBody">Exacte BigInt-eurocentberekening. Statuut chronische aandoening vereist 8 opeenvolgende kwartalen over 2 volledige kalenderjaren (≥ € 387,27 [2024], € 400,20 [2025], € 411,09 [2026]) of het chronisch zorgforfait; voor zeldzame ziekten (Orphanet, 5 jaar) zijn zowel de 8-kwartalendrempel als een specialistisch attest vereist. Enterale voeding via sonde/stoma (&lt;19), radio-isotopen en medische zuurstof tellen indicatief mee; ereloon-/kamersupplementen en cat. D tellen nooit mee.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Invoer lokaal op dit toestel bewaren (standaard uit)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Lokaal bewaren</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Bewaarde gegevens wissen</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">App bijwerken</button>
+        <p data-text="browserUpdates">De app controleert automatisch op updates wanneer u online bent.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="be-maximumfactuur-offline.html" data-text="downloadOffline">Offline-HTML downloaden</a>
+        <p data-text="downloadHelp">Bewaar één enkel volledig offline bruikbaar HTML-bestand.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=be-maximumfactuur" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

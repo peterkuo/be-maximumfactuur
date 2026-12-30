@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "be-maximumfactuur",
+  "cases": [
+    {
+      "id": "be-01-tier1-single-cap-reached",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Tier 1 income €12,500.00 -> cap €270.60; co-pays €420.50 -> refund €149.90"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "12500.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "200.00",
+        "prior2025PersonalCopayEur": "300.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "420.50",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 1,
+        "incomeMafCapCents": "27060",
+        "householdBaseCapCents": "27060",
+        "householdFinalCapCents": "27060",
+        "householdChronicEligible": false,
+        "totalQualifyingCopaysCents": "42050",
+        "totalMafRefundCents": "14990",
+        "remainingToHouseholdCapCents": "0",
+        "netQualifyingOutOfPocketCents": "27060",
+        "anyCapReached": true
+      }
+    },
+    {
+      "id": "be-02a-tier1-exact-upper-social-override",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81",
+        "INAMI-CIRC-2024-160"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2a: Exact Tier 1 upper €13,402.43 + all_members Sociale MAF -> Tier 1 €270.60 overrides €548.55; €350.00 - €270.60 = €79.40"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "13402.43",
+        "socialMafScope": "all_members",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "350.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 1,
+        "isTier1OverrideActive": true,
+        "isSocialMafActive": false,
+        "householdBaseCapCents": "27060",
+        "householdFinalCapCents": "27060",
+        "totalMafRefundCents": "7940",
+        "netQualifyingOutOfPocketCents": "27060"
+      }
+    },
+    {
+      "id": "be-02b-tier2-exact-lower-below-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2b: Exact Tier 2 lower €13,402.44 -> cap €548.55; €350.00 -> €0.00 refund, €198.55 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "13402.44",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "350.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 2,
+        "householdFinalCapCents": "54855",
+        "householdCapReached": false,
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "19855",
+        "netQualifyingOutOfPocketCents": "35000"
+      }
+    },
+    {
+      "id": "be-03-social-maf-chronic-with-supplements",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81",
+        "INAMI-CIRC-2024-160"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Tier 4 income €38,000 + all_members Sociale MAF €548.55 - €121.90 chronic = €426.65; €600 -> €173.35 refund; €250 supplements excluded -> €676.65 total"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "38000.00",
+        "socialMafScope": "all_members",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "600.00",
+        "nonQualifyingSupplementsEur": "250.00"
+      },
+      "expected": {
+        "incomeTier": 4,
+        "isSocialMafActive": true,
+        "householdBaseCapCents": "54855",
+        "householdChronicReductionCents": "12190",
+        "householdFinalCapCents": "42665",
+        "totalMafRefundCents": "17335",
+        "netQualifyingOutOfPocketCents": "42665",
+        "totalOutOfPocketInclSupplementsCents": "67665"
+      }
+    },
+    {
+      "id": "be-04-tier1-social-exact-prior-2yr-chronic-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Tier 1 €270.60 + exact prior 2-yr €516.92 & €527.27 -> floor cap €148.70; €200.00 -> €51.30 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "9800.00",
+        "socialMafScope": "all_members",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "516.92",
+        "prior2025PersonalCopayEur": "527.27",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "200.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "priorTwoYearChronicMet": true,
+        "householdChronicEligible": true,
+        "householdFinalCapCents": "14870",
+        "totalMafRefundCents": "5130",
+        "netQualifyingOutOfPocketCents": "14870"
+      }
+    },
+    {
+      "id": "be-05-prior-2yr-chronic-1cent-nearmiss",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Tier 3 €792.35; 2025 personal share €527.26 < €527.27 -> no chronic reduction; €750 -> €42.35 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "30000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "600.00",
+        "prior2025PersonalCopayEur": "527.26",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "750.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "priorTwoYearChronicMet": false,
+        "householdChronicEligible": false,
+        "householdFinalCapCents": "79235",
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "4235",
+        "netQualifyingOutOfPocketCents": "75000"
+      }
+    },
+    {
+      "id": "be-06-tier5-chronic-psychiatric-2026",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-CIRC-HOSP-2026-08"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: Tier 5 €1,706.60 - €121.90 = €1,584.70; €2,150.00 (incl. >365d psychiatric hospital) -> €565.30 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "55000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "2150.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 5,
+        "householdFinalCapCents": "158470",
+        "totalMafRefundCents": "56530",
+        "netQualifyingOutOfPocketCents": "158470"
+      }
+    },
+    {
+      "id": "be-07-tier6-child-under19-cap-only",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7: Tier 6 €2,194.20; child <19 €1,050.00 > €792.35 -> child refund €257.65; household counter €1,192.35 <= €2,194.20 -> €1,001.85 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "78000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "1050.00",
+        "otherHouseholdCopaysEur": "400.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 6,
+        "childIndividualCapCents": "79235",
+        "childExcessCents": "25765",
+        "childCapReached": true,
+        "householdExcessCents": "0",
+        "householdCapReached": false,
+        "remainingToHouseholdCapCents": "100185",
+        "totalMafRefundCents": "25765",
+        "netQualifyingOutOfPocketCents": "119235"
+      }
+    },
+    {
+      "id": "be-08-tier4-chronic-child-and-household-both-reached",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8: Tier 4 €1,219.00 - €121.90 = €1,097.10; chronic child €670.45 -> €229.55 + household €173.35 = €402.90 total (zero double-counting)"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "45000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "1",
+        "childUnder19CopaysEur": "900.00",
+        "otherHouseholdCopaysEur": "600.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdChronicEligible": true,
+        "childIndividualCapCents": "67045",
+        "childExcessCents": "22955",
+        "householdFinalCapCents": "109710",
+        "householdExcessCents": "17335",
+        "totalMafRefundCents": "40290",
+        "netQualifyingOutOfPocketCents": "109710"
+      }
+    },
+    {
+      "id": "be-09a-tier5-exact-upper-exact-cap-match",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9a: €62,090.73 -> Tier 5 €1,706.60; exact match -> €0.00 refund, €0.00 remaining, cap reached"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "62090.73",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1706.60",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 5,
+        "householdFinalCapCents": "170660",
+        "householdCapReached": true,
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "0",
+        "netQualifyingOutOfPocketCents": "170660"
+      }
+    },
+    {
+      "id": "be-09b-tier6-exact-lower-refund",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9b: €62,090.74 -> Tier 6 €2,194.20; €2,500.00 -> €305.80 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "62090.74",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "2500.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 6,
+        "householdFinalCapCents": "219420",
+        "householdCapReached": true,
+        "totalMafRefundCents": "30580",
+        "netQualifyingOutOfPocketCents": "219420"
+      }
+    },
+    {
+      "id": "be-10-zero-income-tier1-zero-copay",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026"
+      ],
+      "derivation": [
+        "€0.00 income -> Tier 1 €270.60; €0.00 co-pays -> €270.60 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "0.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "0.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 1,
+        "householdFinalCapCents": "27060",
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "27060",
+        "anyCapReached": false
+      }
+    },
+    {
+      "id": "be-11-tier2-exact-upper-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€23,977.39 -> Tier 2 €548.55; €600.00 -> €51.45 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "23977.39",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "600.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 2,
+        "householdFinalCapCents": "54855",
+        "totalMafRefundCents": "5145"
+      }
+    },
+    {
+      "id": "be-12-tier3-exact-lower-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€23,977.40 -> Tier 3 €792.35; €600.00 -> €0.00 refund, €192.35 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "23977.40",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "600.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 3,
+        "householdFinalCapCents": "79235",
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "19235"
+      }
+    },
+    {
+      "id": "be-13-tier3-exact-upper-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€36,860.74 -> Tier 3 €792.35; €800.00 -> €7.65 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "36860.74",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "800.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 3,
+        "householdFinalCapCents": "79235",
+        "totalMafRefundCents": "765"
+      }
+    },
+    {
+      "id": "be-14-tier4-exact-lower-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€36,860.75 -> Tier 4 €1,219.00; €800.00 -> €0.00 refund, €419.00 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "36860.75",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "800.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 4,
+        "householdFinalCapCents": "121900",
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "41900"
+      }
+    },
+    {
+      "id": "be-15-tier4-exact-upper-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€49,744.15 -> Tier 4 €1,219.00; €1,300.00 -> €81.00 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "49744.15",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1300.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 4,
+        "householdFinalCapCents": "121900",
+        "totalMafRefundCents": "8100"
+      }
+    },
+    {
+      "id": "be-16-tier5-exact-lower-boundary",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "€49,744.16 -> Tier 5 €1,706.60; €1,300.00 -> €0.00 refund, €406.60 remaining"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "49744.16",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1300.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 5,
+        "householdFinalCapCents": "170660",
+        "totalMafRefundCents": "0",
+        "remainingToHouseholdCapCents": "40660"
+      }
+    },
+    {
+      "id": "be-17-social-maf-tier2-equal-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-CIRC-2024-160"
+      ],
+      "derivation": [
+        "Tier 2 €20,000 + all_members Sociale MAF -> €548.55 equals Tier 2 cap -> isSocialMafActive=true, isTier1OverrideActive=false"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "20000.00",
+        "socialMafScope": "all_members",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "600.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "isSocialMafActive": true,
+        "isTier1OverrideActive": false,
+        "householdFinalCapCents": "54855",
+        "totalMafRefundCents": "5145"
+      }
+    },
+    {
+      "id": "be-18-social-maf-tier6-caps-at-548-55",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026",
+        "INAMI-CIRC-2024-160"
+      ],
+      "derivation": [
+        "Tier 6 €80,000 + all_members Sociale MAF -> €548.55; €1,000.00 -> €451.45 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "80000.00",
+        "socialMafScope": "all_members",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1000.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "incomeTier": 6,
+        "isSocialMafActive": true,
+        "householdFinalCapCents": "54855",
+        "totalMafRefundCents": "45145"
+      }
+    },
+    {
+      "id": "be-19-chronic-status-tier2-426-65",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Tier 2 €548.55 - €121.90 = €426.65; €500.00 -> €73.35 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "18000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "500.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "42665",
+        "totalMafRefundCents": "7335"
+      }
+    },
+    {
+      "id": "be-20-chronic-status-tier3-670-45",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Tier 3 €792.35 - €121.90 = €670.45; €700.00 -> €29.55 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "30000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "700.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "67045",
+        "totalMafRefundCents": "2955"
+      }
+    },
+    {
+      "id": "be-21-chronic-status-tier4-1097-10",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Tier 4 €1,219.00 - €121.90 = €1,097.10; €1,200.00 -> €102.90 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "42000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1200.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "109710",
+        "totalMafRefundCents": "10290"
+      }
+    },
+    {
+      "id": "be-22-chronic-status-tier6-2072-30",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Tier 6 €2,194.20 - €121.90 = €2,072.30; €2,100.00 -> €27.70 refund"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "95000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "2100.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "207230",
+        "totalMafRefundCents": "2770"
+      }
+    },
+    {
+      "id": "be-23-prior-2024-1cent-nearmiss-no-chronic",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "2024 €516.91 (< €516.92) + 2025 €600.00 -> no chronic reduction"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "40000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "516.91",
+        "prior2025PersonalCopayEur": "600.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "1150.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "priorTwoYearChronicMet": false,
+        "householdChronicEligible": false,
+        "householdFinalCapCents": "121900",
+        "totalMafRefundCents": "0"
+      }
+    },
+    {
+      "id": "be-24-multiple-chronic-triggers-no-stacking",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026"
+      ],
+      "derivation": [
+        "hasChronicStatus=1 + prior 2yr met + childChronicEligible=1 -> reduction applied ONCE (-€121.90, never stacked)"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "40000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "1",
+        "prior2024PersonalCopayEur": "600.00",
+        "prior2025PersonalCopayEur": "600.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "1",
+        "childUnder19CopaysEur": "500.00",
+        "otherHouseholdCopaysEur": "700.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdChronicReductionCents": "12190",
+        "householdFinalCapCents": "109710",
+        "childIndividualCapCents": "67045",
+        "totalMafRefundCents": "10290"
+      }
+    },
+    {
+      "id": "be-25-child-exact-792-35-zero-refund",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Child <19 co-pays exact €792.35 -> childCapReached=true, childExcess=€0.00"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "70000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "792.35",
+        "otherHouseholdCopaysEur": "0.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "childCapReached": true,
+        "childExcessCents": "0",
+        "totalMafRefundCents": "0"
+      }
+    },
+    {
+      "id": "be-26-child-1cent-above-792-35-refund",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Child <19 co-pays €792.36 -> childExcess=€0.01"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "70000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "792.36",
+        "otherHouseholdCopaysEur": "0.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "childCapReached": true,
+        "childExcessCents": "1",
+        "totalMafRefundCents": "1",
+        "netQualifyingOutOfPocketCents": "79235"
+      }
+    },
+    {
+      "id": "be-27-child-chronic-exact-670-45-zero-refund",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Chronic child <19 co-pays exact €670.45 -> childCapReached=true, childExcess=€0.00"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "70000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "1",
+        "childUnder19CopaysEur": "670.45",
+        "otherHouseholdCopaysEur": "0.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "childIndividualCapCents": "67045",
+        "childCapReached": true,
+        "childExcessCents": "0",
+        "totalMafRefundCents": "0"
+      }
+    },
+    {
+      "id": "be-28-child-tier1-household-lower-than-child-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026"
+      ],
+      "derivation": [
+        "Tier 1 €270.60 household cap < Child €792.35; child €900 + other €100 = €1,000 -> childExcess €107.65 + householdExcess €621.75 = €729.40 (= €1,000 - €270.60)"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "10000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "1",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "900.00",
+        "otherHouseholdCopaysEur": "100.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "childExcessCents": "10765",
+        "householdExcessCents": "62175",
+        "totalMafRefundCents": "72940",
+        "netQualifyingOutOfPocketCents": "27060"
+      }
+    },
+    {
+      "id": "be-29-nonqualifying-supplements-never-trigger-maf",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "RIZIV-MAF-2026"
+      ],
+      "derivation": [
+        "€1,500 supplements with €200 qualifying remgeld in Tier 1 (€270.60) -> €0 MAF refund, €1,700 total out-of-pocket"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "10000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "200.00",
+        "nonQualifyingSupplementsEur": "1500.00"
+      },
+      "expected": {
+        "anyCapReached": false,
+        "totalMafRefundCents": "0",
+        "netQualifyingOutOfPocketCents": "20000",
+        "totalOutOfPocketInclSupplementsCents": "170000"
+      }
+    },
+    {
+      "id": "be-30-jan1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Window start 2026-01-01 active"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "38000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "950.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "121900",
+        "remainingToHouseholdCapCents": "26900"
+      }
+    },
+    {
+      "id": "be-31-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "be-riziv-maf-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "INAMI-IB2026-1-P81"
+      ],
+      "derivation": [
+        "Window end 2026-12-31 active"
+      ],
+      "input": {
+        "householdNetTaxableIncomeEur": "38000.00",
+        "socialMafScope": "none",
+        "hasChronicStatus": "0",
+        "prior2024PersonalCopayEur": "0.00",
+        "prior2025PersonalCopayEur": "0.00",
+        "hasChildUnder19": "0",
+        "childChronicEligible": "0",
+        "childUnder19CopaysEur": "0.00",
+        "otherHouseholdCopaysEur": "950.00",
+        "nonQualifyingSupplementsEur": "0.00"
+      },
+      "expected": {
+        "householdFinalCapCents": "121900",
+        "remainingToHouseholdCapCents": "26900"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "38,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "200000000",
+      "extra": [
+        [
+          "13402.43",
+          1340243
+        ],
+        [
+          "62090.74",
+          6209074
+        ],
+        [
+          "2000000.00",
+          200000000
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "BE-MAF-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..2,000,000.00)"
+    },
+    "fields": {
+      "incomeField": {
+        "field": "householdNetTaxableIncomeEur",
+        "outputId": "householdFinalCapCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "38000.00",
+          121900
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "2000000.01",
+            null
+          ],
+          [
+            "38,000.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "ZIV-wet Art. 37sexies–37vicies: 2024 net taxable household income 0.00..2,000,000.00 EUR"
+      },
+      "socialMafScopeField": {
+        "field": "socialMafScope",
+        "outputId": "householdFinalCapCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "all_members",
+          54855
+        ],
+        "cases": [
+          [
+            "mixed_excluded",
+            null
+          ],
+          [
+            "invalid",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "ZIV-wet Art. 37octies–37novies & INAMI Circ. 2024/160: Confirmed Sociale MAF scope (none | all_members | mixed_excluded refusal)"
+      },
+      "childUnder19CoupledField": {
+        "field": "childUnder19CopaysEur",
+        "outputId": "totalMafRefundCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          0
+        ],
+        "cases": [
+          [
+            "100.00",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "MAF kind <19 jaar (on 2026-01-01): Child co-pays require hasChildUnder19=1"
+      }
+    },
+    "boundaries": {
+      "tier1ToTier2Boundary": {
+        "field": "householdNetTaxableIncomeEur",
+        "outputId": "householdFinalCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdNetTaxableIncomeEur": "13402.42"
+          },
+          27060
+        ],
+        "at": [
+          {
+            "householdNetTaxableIncomeEur": "13402.43"
+          },
+          27060
+        ],
+        "after": [
+          {
+            "householdNetTaxableIncomeEur": "13402.44"
+          },
+          54855
+        ],
+        "basis": "INAMI Circ. V.I. 2025/380 – 3998/73: Tier 1→2 exact cent boundary (€13,402.43 -> €270.60 vs €13,402.44 -> €548.55)"
+      },
+      "tier5ToTier6Boundary": {
+        "field": "householdNetTaxableIncomeEur",
+        "outputId": "householdFinalCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdNetTaxableIncomeEur": "62090.72"
+          },
+          170660
+        ],
+        "at": [
+          {
+            "householdNetTaxableIncomeEur": "62090.73"
+          },
+          170660
+        ],
+        "after": [
+          {
+            "householdNetTaxableIncomeEur": "62090.74"
+          },
+          219420
+        ],
+        "basis": "INAMI Circ. V.I. 2025/380 – 3998/73: Tier 5→6 exact cent boundary (€62,090.73 -> €1,706.60 vs €62,090.74 -> €2,194.20)"
+      },
+      "chronicPrior2YearBoundary": {
+        "field": "prior2025PersonalCopayEur",
+        "outputId": "householdFinalCapCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdNetTaxableIncomeEur": "30000.00",
+            "prior2024PersonalCopayEur": "516.92",
+            "prior2025PersonalCopayEur": "527.26"
+          },
+          79235
+        ],
+        "at": [
+          {
+            "householdNetTaxableIncomeEur": "30000.00",
+            "prior2024PersonalCopayEur": "516.92",
+            "prior2025PersonalCopayEur": "527.27"
+          },
+          67045
+        ],
+        "after": [
+          {
+            "householdNetTaxableIncomeEur": "30000.00",
+            "prior2024PersonalCopayEur": "516.92",
+            "prior2025PersonalCopayEur": "527.28"
+          },
+          67045
+        ],
+        "basis": "MAF chronisch zieken 2026: Prior 2-year thresholds €516.92 (2024) & €527.27 (2025) exact cent cliff"
+      },
+      "childUnder19CapBoundary": {
+        "field": "childUnder19CopaysEur",
+        "outputId": "childExcessCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdNetTaxableIncomeEur": "80000.00",
+            "hasChildUnder19": "1",
+            "childUnder19CopaysEur": "792.34",
+            "otherHouseholdCopaysEur": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "householdNetTaxableIncomeEur": "80000.00",
+            "hasChildUnder19": "1",
+            "childUnder19CopaysEur": "792.35",
+            "otherHouseholdCopaysEur": "0.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "householdNetTaxableIncomeEur": "80000.00",
+            "hasChildUnder19": "1",
+            "childUnder19CopaysEur": "792.36",
+            "otherHouseholdCopaysEur": "0.00"
+          },
+          1
+        ],
+        "basis": "MAF kind <19 jaar 2026: €792.35 standard / €670.45 chronic individual ceiling exact cent cliff"
+      },
+      "nonQualifyingSupplementsBoundary": {
+        "field": "nonQualifyingSupplementsEur",
+        "outputId": "totalMafRefundCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdNetTaxableIncomeEur": "10000.00",
+            "otherHouseholdCopaysEur": "200.00",
+            "nonQualifyingSupplementsEur": "0.00"
+          },
+          0
+        ],
+        "at": [
+          {
+            "householdNetTaxableIncomeEur": "10000.00",
+            "otherHouseholdCopaysEur": "200.00",
+            "nonQualifyingSupplementsEur": "500.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "householdNetTaxableIncomeEur": "10000.00",
+            "otherHouseholdCopaysEur": "200.00",
+            "nonQualifyingSupplementsEur": "1500.00"
+          },
+          0
+        ],
+        "basis": "ZIV-wet Art. 37sexies: Ereloonsupplementen & kamersupplementen strictly excluded from MAF-teller"
+      }
+    }
+  }
+}

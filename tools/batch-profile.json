@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "BE-MAF-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..2,000,000.00)",
+      "regional": true
+    },
+    "incomeField": {
+      "kind": "field",
+      "basis": "ZIV-wet Art. 37sexies–37vicies: 2024 net taxable household income 0.00..2,000,000.00 EUR",
+      "regional": true
+    },
+    "socialMafScopeField": {
+      "kind": "field",
+      "basis": "ZIV-wet Art. 37octies–37novies & INAMI Circ. 2024/160: Confirmed Sociale MAF scope (none | all_members | mixed_excluded refusal)",
+      "regional": true
+    },
+    "childUnder19CoupledField": {
+      "kind": "field",
+      "basis": "MAF kind <19 jaar (on 2026-01-01): Child co-pays require hasChildUnder19=1",
+      "regional": true
+    },
+    "tier1ToTier2Boundary": {
+      "kind": "boundary",
+      "basis": "INAMI Circ. V.I. 2025/380 – 3998/73: Tier 1→2 exact cent boundary (€13,402.43 -> €270.60 vs €13,402.44 -> €548.55)",
+      "regional": true
+    },
+    "tier5ToTier6Boundary": {
+      "kind": "boundary",
+      "basis": "INAMI Circ. V.I. 2025/380 – 3998/73: Tier 5→6 exact cent boundary (€62,090.73 -> €1,706.60 vs €62,090.74 -> €2,194.20)",
+      "regional": true
+    },
+    "chronicPrior2YearBoundary": {
+      "kind": "boundary",
+      "basis": "MAF chronisch zieken 2026: Prior 2-year thresholds €516.92 (2024) & €527.27 (2025) exact cent cliff",
+      "regional": true
+    },
+    "childUnder19CapBoundary": {
+      "kind": "boundary",
+      "basis": "MAF kind <19 jaar 2026: €792.35 standard / €670.45 chronic individual ceiling exact cent cliff",
+      "regional": true
+    },
+    "nonQualifyingSupplementsBoundary": {
+      "kind": "boundary",
+      "basis": "ZIV-wet Art. 37sexies: Ereloonsupplementen & kamersupplementen strictly excluded from MAF-teller",
+      "regional": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Maximumfactuur (MAF) / Maximum à facturer 2026 (BE)",
+  "short_name": "MAF 2026 BE",
+  "description": "Belgium 2026 Maximumfactuur (MAF) / Maximum à facturer (MàF) calculator (RIZIV / INAMI): 6 indexed income tiers (€270.60–€2,194.20), Sociale MAF (€548.55), Child <19 (€792.35), Chronic illness reduction (−€121.90) — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
