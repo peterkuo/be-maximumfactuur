@@ -106,7 +106,8 @@ const messages = {
     errCorruptStorage: 'Lokale opslag is beschadigd. Klik op "Opslag resetten" of "Bewaarde gegevens wissen".',
     errInvalidHash: 'Deel-link bevat ongeldige parameters. Pas een veld aan of druk op Herstellen.',
     errInvalidInput: 'Controleer de gemarkeerde invoervelden (gebruik komma of punt als decimaalteken, zonder negatieve bedragen).',
-    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen."
+    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen.",
+    shareApp: "Deel deze app"
   },
   fr: {
     appTitle: 'Maximum à facturer (MàF)',
@@ -213,7 +214,8 @@ const messages = {
     errCorruptStorage: 'Stockage local corrompu. Cliquez sur « Réinitialiser le stockage » ou « Effacer les données ».',
     errInvalidHash: 'Le lien partagé contient des paramètres invalides. Modifiez un champ ou cliquez sur Réinitialiser.',
     errInvalidInput: 'Vérifiez les champs en surbrillance (utilisez une virgule ou un point décimal, sans montants négatifs).',
-    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus."
+    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    shareApp: "Partager cette app"
   }
 };
 

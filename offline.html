@@ -10,7 +10,7 @@
   <meta property="og:title" content="Maximumfactuur (MAF) / Maximum à facturer 2026 (BE)">
   <meta property="og:description" content="Exacte BigInt-rekenmodule voor de Belgische Maximumfactuur 2026 (RIZIV/INAMI): Inkomens-MAF, Sociale MAF, Kind &lt;19 en chronisch zieken — volledig offline.">
   <title>Maximumfactuur (MAF) 2026 · België</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-dhpJQFROa9zu5M1cvn/PkSUX9wew8+YB9xa3h+BvmYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-lz0j70Prqa+23T3KAVeC3/GEbM0qvfjxyxA8VzzQ6mQ=' 'sha256-XwX/ISL22HRMVmqErnUHD3aulPCMeDGrFA6BZkcZD8A=' 'sha256-v6U0xTRJ1ll18gJWbN7kk13+W7A3c4i17pd98xdumas='; style-src 'sha256-MW9r6ZcWvgltT9hbSPI3OTup5XBkFG/TDvy6ZwfSB0k='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-NbzLPxtp0c0+rzlN8xTjwJQXG8YJn0EuA0ikxJWHr5M=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-lz0j70Prqa+23T3KAVeC3/GEbM0qvfjxyxA8VzzQ6mQ=' 'sha256-XwX/ISL22HRMVmqErnUHD3aulPCMeDGrFA6BZkcZD8A=' 'sha256-DKrG7zXcr89rUZ52XJQLMMFClLLyHPKqe6Ukf9HHeXI='; style-src 'sha256-MW9r6ZcWvgltT9hbSPI3OTup5XBkFG/TDvy6ZwfSB0k='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -924,6 +924,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </div>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -955,7 +956,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1066,7 +1067,8 @@ const messages = {
     errCorruptStorage: 'Lokale opslag is beschadigd. Klik op "Opslag resetten" of "Bewaarde gegevens wissen".',
     errInvalidHash: 'Deel-link bevat ongeldige parameters. Pas een veld aan of druk op Herstellen.',
     errInvalidInput: 'Controleer de gemarkeerde invoervelden (gebruik komma of punt als decimaalteken, zonder negatieve bedragen).',
-    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen."
+    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen.",
+    shareApp: "Deel deze app"
   },
   fr: {
     appTitle: 'Maximum à facturer (MàF)',
@@ -1173,7 +1175,8 @@ const messages = {
     errCorruptStorage: 'Stockage local corrompu. Cliquez sur « Réinitialiser le stockage » ou « Effacer les données ».',
     errInvalidHash: 'Le lien partagé contient des paramètres invalides. Modifiez un champ ou cliquez sur Réinitialiser.',
     errInvalidInput: 'Vérifiez les champs en surbrillance (utilisez une virgule ou un point décimal, sans montants négatifs).',
-    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus."
+    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    shareApp: "Partager cette app"
   }
 };
 
@@ -9738,6 +9741,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
