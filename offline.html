@@ -10,7 +10,7 @@
   <meta property="og:title" content="Maximumfactuur (MAF) / Maximum à facturer 2026 (BE)">
   <meta property="og:description" content="Exacte BigInt-rekenmodule voor de Belgische Maximumfactuur 2026 (RIZIV/INAMI): Inkomens-MAF, Sociale MAF, Kind &lt;19 en chronisch zieken — volledig offline.">
   <title>Maximumfactuur (MAF) 2026 · België</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-dhpJQFROa9zu5M1cvn/PkSUX9wew8+YB9xa3h+BvmYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-lz0j70Prqa+23T3KAVeC3/GEbM0qvfjxyxA8VzzQ6mQ=' 'sha256-XwX/ISL22HRMVmqErnUHD3aulPCMeDGrFA6BZkcZD8A=' 'sha256-v6U0xTRJ1ll18gJWbN7kk13+W7A3c4i17pd98xdumas='; style-src 'sha256-ct3+0HLvO2oxyg0RO4QwXNOQ5tiophRwSSpCV0i3SDQ='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-dhpJQFROa9zu5M1cvn/PkSUX9wew8+YB9xa3h+BvmYY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-lz0j70Prqa+23T3KAVeC3/GEbM0qvfjxyxA8VzzQ6mQ=' 'sha256-XwX/ISL22HRMVmqErnUHD3aulPCMeDGrFA6BZkcZD8A=' 'sha256-v6U0xTRJ1ll18gJWbN7kk13+W7A3c4i17pd98xdumas='; style-src 'sha256-MW9r6ZcWvgltT9hbSPI3OTup5XBkFG/TDvy6ZwfSB0k='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -629,6 +629,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hero-foot-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   .top-actions, .mobile-tabs, .action-bar, .preset-row, .btn-link, .toast, .law-banner, .storage-banner { display: none !important; }
@@ -934,7 +955,7 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
