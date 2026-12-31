@@ -105,7 +105,8 @@ const messages = {
     errOutOfWindow: 'Deze rekenmodule dekt enkel kalenderjaar 2026 (01/01/2026–31/12/2026). Uitvoer is ingetrokken.',
     errCorruptStorage: 'Lokale opslag is beschadigd. Klik op "Opslag resetten" of "Bewaarde gegevens wissen".',
     errInvalidHash: 'Deel-link bevat ongeldige parameters. Pas een veld aan of druk op Herstellen.',
-    errInvalidInput: 'Controleer de gemarkeerde invoervelden (gebruik komma of punt als decimaalteken, zonder negatieve bedragen).'
+    errInvalidInput: 'Controleer de gemarkeerde invoervelden (gebruik komma of punt als decimaalteken, zonder negatieve bedragen).',
+    author: "TaiOne klinkt als Taiwan. Als deze kleine hulpmiddelen je dag iets makkelijker maken, hoop ik dat ze Taiwan een stukje dichter bij je hart brengen."
   },
   fr: {
     appTitle: 'Maximum à facturer (MàF)',
@@ -211,7 +212,8 @@ const messages = {
     errOutOfWindow: 'Ce calculateur couvre uniquement l’année civile 2026 (01/01/2026–31/12/2026). Résultats retirés.',
     errCorruptStorage: 'Stockage local corrompu. Cliquez sur « Réinitialiser le stockage » ou « Effacer les données ».',
     errInvalidHash: 'Le lien partagé contient des paramètres invalides. Modifiez un champ ou cliquez sur Réinitialiser.',
-    errInvalidInput: 'Vérifiez les champs en surbrillance (utilisez une virgule ou un point décimal, sans montants négatifs).'
+    errInvalidInput: 'Vérifiez les champs en surbrillance (utilisez une virgule ou un point décimal, sans montants négatifs).',
+    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus."
   }
 };
 
